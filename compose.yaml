@@ -1,0 +1,38 @@
+services:
+  frontent:
+    build: ./frontend
+    depends_on: 
+      - backend
+    networks:
+      - default
+    ports: 
+      - 8000:8000
+  backend:
+    build: ./demo
+    container_name: backend
+    depends_on:
+      - db
+    networks:
+      - default
+    ports:
+      - 8080:8080
+  db:
+    image: postgres
+    container_name: db
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql
+    ports:
+      - 5432:5432
+    networks:
+      - default
+
+volumes:
+  pgdata:
+ 
+networks:
+  default:
+ 

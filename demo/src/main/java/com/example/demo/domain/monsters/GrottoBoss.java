@@ -1,0 +1,31 @@
+package com.example.demo.domain.monsters;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+@Entity
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+public class GrottoBoss {
+
+    @Id
+    private short id;
+
+    private String name;
+
+    private int lp;
+    private int mp;
+    private int ep;
+    private int gold;
+
+    private int attack;
+    private int defense;
+    private int speed;
+
+    //TODO move group to enum
+    private String monsterGroup;
+}
