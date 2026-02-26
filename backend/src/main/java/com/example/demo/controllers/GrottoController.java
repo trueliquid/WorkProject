@@ -48,7 +48,6 @@ public class GrottoController {
     ResponseEntity<Grotto> delete(@PathVariable String id, Authentication authentication) {
         Optional<Grotto> grotto = grottoRepository.findById(id);
 
-
         if (grotto.isEmpty()) {
             return ResponseEntity.noContent().build();
         }
