@@ -1,4 +1,4 @@
-package com.example.demo.domain.users;
+package com.example.demo.domain.entities;
 
 import jakarta.annotation.Nonnull;
 import jakarta.persistence.Entity;
@@ -15,7 +15,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Getter
 @Builder
-public class UserModel {
+public class UserEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)

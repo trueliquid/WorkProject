@@ -1,13 +1,13 @@
 package com.example.demo.repositories;
 
-import com.example.demo.domain.users.UserModel;
+import com.example.demo.domain.entities.UserEntity;
 import org.springframework.data.repository.CrudRepository;
 
 import java.util.Optional;
 
-public interface UserRepository extends CrudRepository<UserModel, Integer> {
+public interface UserRepository extends CrudRepository<UserEntity, Integer> {
 
-    Optional<UserModel> findByUsername(String username);
+    Optional<UserEntity> findByUsername(String username);
 
     boolean existsByUsername(String username);
 

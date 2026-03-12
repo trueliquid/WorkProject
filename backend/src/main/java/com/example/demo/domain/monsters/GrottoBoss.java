@@ -1,5 +1,6 @@
 package com.example.demo.domain.monsters;
 
+import jakarta.annotation.Nonnull;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import lombok.AllArgsConstructor;
@@ -15,6 +16,7 @@ public class GrottoBoss {
     @Id
     private short id;
 
+    @Nonnull
     private String name;
 
     private int lp;
@@ -27,5 +29,6 @@ public class GrottoBoss {
     private int speed;
 
     //TODO move group to enum
+    @Nonnull
     private String monsterGroup;
 }

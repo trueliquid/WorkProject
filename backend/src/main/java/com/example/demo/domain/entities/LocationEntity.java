@@ -1,4 +1,4 @@
-package com.example.demo.domain.locations;
+package com.example.demo.domain.entities;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -10,10 +10,11 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
-public class Location {
+public class LocationEntity {
 
     @Id
-    private short id;
+    private short hexId;
+
     private byte area;
 
 }

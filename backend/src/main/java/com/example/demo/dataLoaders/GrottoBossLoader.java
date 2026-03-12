@@ -1,4 +1,4 @@
-package com.example.demo.config;
+package com.example.demo.dataLoaders;
 
 import com.example.demo.domain.monsters.GrottoBoss;
 import com.example.demo.repositories.GrottoBossRepository;

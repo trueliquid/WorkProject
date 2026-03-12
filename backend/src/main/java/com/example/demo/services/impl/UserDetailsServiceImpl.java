@@ -1,6 +1,6 @@
-package com.example.demo.services;
+package com.example.demo.services.impl;
 
-import com.example.demo.domain.users.UserModel;
+import com.example.demo.domain.entities.UserEntity;
 import com.example.demo.repositories.UserRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.security.core.userdetails.User;
@@ -13,10 +13,11 @@ import java.util.Optional;
 
 @Service
 @AllArgsConstructor
-public class LoginService implements UserDetailsService {
+public class UserDetailsServiceImpl implements UserDetailsService {
 
-    UserRepository repository;
+    private final UserRepository repository;
 
+    @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         if (username.equals("admin")) {
             return User.builder()
@@ -25,9 +26,9 @@ public class LoginService implements UserDetailsService {
                     .build();
         }
 
-        Optional<UserModel> userOpt = repository.findByUsername(username);
+        Optional<UserEntity> userOpt = repository.findByUsername(username);
         if (userOpt.isPresent()) {
-            UserModel user = userOpt.get();
+            UserEntity user = userOpt.get();
             return User.builder()
                     .username(user.getUsername())
                     .password(user.getPassword())

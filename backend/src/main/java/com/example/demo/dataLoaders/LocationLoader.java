@@ -1,6 +1,6 @@
-package com.example.demo.config;
+package com.example.demo.dataLoaders;
 
-import com.example.demo.domain.locations.Location;
+import com.example.demo.domain.entities.LocationEntity;
 import com.example.demo.repositories.LocationRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
@@ -32,12 +32,12 @@ public class LocationLoader implements CommandLineRunner {
 
             InputStream is = new URI(url).toURL().openStream();
             Stream<String> lines = new BufferedReader(new InputStreamReader(is)).lines();
-            List<Location> locations = lines.map(line -> {
+            List<LocationEntity> locationEntities = lines.map(line -> {
                         String[] entries = line.split(",");
-                        return new Location(Short.parseShort(entries[0].substring(1, 3), 16), Byte.parseByte(entries[1].substring(1, 3)));
+                        return new LocationEntity(Short.parseShort(entries[0].substring(1, 3), 16), Byte.parseByte(entries[1].substring(1, 3)));
                     })
                     .toList();
-            repository.saveAll(locations);
+            repository.saveAll(locationEntities);
         } catch (IOException | URISyntaxException e) {
             throw new RuntimeException(e);
         }
