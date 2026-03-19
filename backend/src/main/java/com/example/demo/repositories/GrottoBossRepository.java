@@ -1,9 +1,9 @@
 package com.example.demo.repositories;
 
-import com.example.demo.domain.monsters.GrottoBoss;
+import com.example.demo.domain.entities.GrottoBossEntity;
 import org.springframework.data.repository.CrudRepository;
 
-public interface GrottoBossRepository extends CrudRepository<GrottoBoss, Short> {
+public interface GrottoBossRepository extends CrudRepository<GrottoBossEntity, Short> {
 
-    GrottoBoss findByName(String name);
+    GrottoBossEntity findByName(String name);
 }

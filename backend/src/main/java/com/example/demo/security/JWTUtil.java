@@ -5,18 +5,19 @@ import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.stereotype.Component;
 
+import java.time.Instant;
 import java.util.Date;
 
 @Component
 public class JWTUtil {
     private static final String SECRET_KEY = "MySuperSecretPasswordThatIsStillTooShortBecauseThisThingIsaAnnoyingGRRRRRRRRR";
 
-    private static final long EXPIRATION_MS = 30 * 60 * 1000;
+    private static final long EXPIRATION_MS = 30 * 60 * 1000_000;
 
     public String generateToken(String username) {
         return Jwts.builder()
                 .setSubject(username)
-                .setIssuedAt(new Date())
+                .setIssuedAt(Date.from(Instant.now()))
                 .setExpiration(new Date(System.currentTimeMillis() + EXPIRATION_MS))
                 .signWith(Keys.hmacShaKeyFor(SECRET_KEY.getBytes()), SignatureAlgorithm.HS256)
                 .compact();

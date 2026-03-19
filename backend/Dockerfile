@@ -1,9 +1,11 @@
 FROM maven:3.9.8-eclipse-temurin-21 AS build
 
-COPY src /app/src
+RUN mkdir -p /app
 COPY pom.xml /app
-
 WORKDIR /app
+RUN mvn verify --fail-never
+
+COPY src /app/src
 RUN mvn clean install -U -DskipTests
 
 FROM eclipse-temurin:21

@@ -1,17 +1,13 @@
 package com.example.demo.domain.entities;
 
 import jakarta.annotation.Nonnull;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
-@Getter
-@EqualsAndHashCode
+@Data
 @Builder
 public class GrottoEntity {
 
@@ -43,8 +39,10 @@ public class GrottoEntity {
     private Environment environment;
     private byte startingMonsterRank;
 
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "boss_id", referencedColumnName = "id")
     @Nonnull
-    private String boss;
+    private GrottoBossEntity boss;
     private byte depth;
 
     public enum Environment {

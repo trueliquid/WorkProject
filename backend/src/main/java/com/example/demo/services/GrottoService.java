@@ -2,6 +2,7 @@ package com.example.demo.services;
 
 import com.example.demo.domain.dtos.CreateGrottoDto;
 import com.example.demo.domain.dtos.GrottoDto;
+import com.example.demo.domain.exceptions.BossNotFoundException;
 import com.example.demo.domain.exceptions.NoSuchGrottoException;
 import com.example.demo.domain.exceptions.NoSuchRankException;
 
@@ -13,7 +14,7 @@ public interface GrottoService {
 
     GrottoDto getGrotto(String id, String owner) throws NoSuchGrottoException;
 
-    GrottoDto saveNewGrotto(CreateGrottoDto grotto, String owner);
+    GrottoDto saveNewGrotto(CreateGrottoDto grotto, String owner) throws BossNotFoundException;
 
     GrottoDto deleteGrotto(String grottoId, String deleter) throws NoSuchGrottoException;
 

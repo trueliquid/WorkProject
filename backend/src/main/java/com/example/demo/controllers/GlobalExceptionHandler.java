@@ -1,9 +1,6 @@
 package com.example.demo.controllers;
 
-import com.example.demo.domain.exceptions.APIErrorResponse;
-import com.example.demo.domain.exceptions.LocationNotFoundException;
-import com.example.demo.domain.exceptions.NoSuchGrottoException;
-import com.example.demo.domain.exceptions.UserExistsException;
+import com.example.demo.domain.exceptions.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -36,5 +33,11 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public APIErrorResponse handleNoSuchGrottoException(NoSuchGrottoException ex) {
         return new APIErrorResponse(HttpStatus.NOT_FOUND.value(), "no grotto with ID: " + ex.getId());
+    }
+
+    @ExceptionHandler(BossNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public APIErrorResponse handleBossNotFoundException(BossNotFoundException ex) {
+        return new APIErrorResponse(HttpStatus.NOT_FOUND.value(), "no boss with name: " + ex.getBossName());
     }
 }

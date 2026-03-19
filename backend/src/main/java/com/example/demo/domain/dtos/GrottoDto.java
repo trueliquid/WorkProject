@@ -34,7 +34,7 @@ public record GrottoDto(
         @Max(value = 99, message = ERROR_MESSAGE_LEVEL_RANGE)
         byte level,
         @NotBlank(message = ERROR_MESSAGE_BOSS_REQUIRED)
-        String boss,
+        GrottoBossDto boss,
         @Min(value = 2, message = ERROR_MESSAGE_DEPTH_RANGE)
         @Max(value = 16, message = ERROR_MESSAGE_DEPTH_RANGE)
         byte depth,

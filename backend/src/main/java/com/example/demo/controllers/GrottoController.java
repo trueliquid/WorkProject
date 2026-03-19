@@ -2,6 +2,7 @@ package com.example.demo.controllers;
 
 import com.example.demo.domain.dtos.CreateGrottoDto;
 import com.example.demo.domain.dtos.GrottoDto;
+import com.example.demo.domain.exceptions.BossNotFoundException;
 import com.example.demo.domain.exceptions.NoSuchGrottoException;
 import com.example.demo.services.GrottoService;
 import jakarta.validation.Valid;
@@ -28,8 +29,9 @@ public class GrottoController {
     }
 
     @PostMapping("/grottoes")
-    GrottoDto create(@Valid @RequestBody CreateGrottoDto grotto, Authentication authentication) {
-        return grottoService.saveNewGrotto(grotto, authentication.getName());
+    GrottoDto create(@Valid @RequestBody CreateGrottoDto grotto, Authentication authentication) throws BossNotFoundException {
+        grottoService.saveNewGrotto(grotto, authentication.getName());
+        return null;
     }
 
     @DeleteMapping("/grottoes/{id}")

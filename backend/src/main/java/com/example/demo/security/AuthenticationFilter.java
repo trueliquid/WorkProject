@@ -24,7 +24,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        return request.getServletPath().equals("/login") || request.getServletPath().equals("/register");
+        return request.getServletPath().equals("/login") || request.getServletPath().equals("/register") || request.getServletPath().equals("/v3/api-docs");
     }
 
     @Override

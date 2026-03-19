@@ -1,6 +1,6 @@
 package com.example.demo.dataLoaders;
 
-import com.example.demo.domain.monsters.GrottoBoss;
+import com.example.demo.domain.entities.GrottoBossEntity;
 import com.example.demo.repositories.GrottoBossRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
@@ -42,7 +42,7 @@ public class GrottoBossLoader implements CommandLineRunner {
 
             is = new URI(normalMonsterUrl).toURL().openStream();
             lines = new BufferedReader(new InputStreamReader(is)).lines();
-            List<GrottoBoss> bosses = lines
+            List<GrottoBossEntity> bosses = lines
                     .skip(282)
                     .map(line -> {
                         String[] entries = line.split(",");
@@ -57,7 +57,7 @@ public class GrottoBossLoader implements CommandLineRunner {
                         int defense = Integer.parseInt(stripQuotes(entries[5]));
                         int speed = Integer.parseInt(stripQuotes(entries[6]));
                         String group = monsterValues[1];
-                        return new GrottoBoss(id, name, lp, mp, ep, gold, attack, defense, speed, group);
+                        return new GrottoBossEntity(id, name, lp, mp, ep, gold, attack, defense, speed, group);
                     })
                     .toList();
             repository.saveAll(bosses);

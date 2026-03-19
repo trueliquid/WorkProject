@@ -14,7 +14,7 @@ import java.util.Optional;
 @AllArgsConstructor
 public class LocationServiceImpl implements LocationService {
 
-    LocationRepository repository;
+    private final LocationRepository repository;
 
     private static final String URL = "https://www.woodus.com/den/games/dq9ds/tms/res/area-%s.gif";
 

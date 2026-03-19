@@ -1,4 +1,4 @@
-package com.example.demo.domain.monsters;
+package com.example.demo.domain.entities;
 
 import jakarta.annotation.Nonnull;
 import jakarta.persistence.Entity;
@@ -11,11 +11,10 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
-public class GrottoBoss {
+public class GrottoBossEntity {
 
     @Id
     private short id;
-
     @Nonnull
     private String name;
 
@@ -31,4 +30,8 @@ public class GrottoBoss {
     //TODO move group to enum
     @Nonnull
     private String monsterGroup;
+
+//    @OneToMany
+//    @JoinColumn(referencedColumnName = "")
+//    private List<GrottoEntity> grottoes;
 }
